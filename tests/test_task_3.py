@@ -2,6 +2,7 @@ import os
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
@@ -37,8 +38,7 @@ class TestParseLogLine(unittest.TestCase):
         result = parse_log_line(
             "2024-01-22 08:30:01 INFO User logged in successfully."
         )
-        self.assertEqual(result["date"], "2024-01-22")
-        self.assertEqual(result["time"], "08:30:01")
+        self.assertEqual(result["datetime"], datetime(2024, 1, 22, 8, 30, 1))
         self.assertEqual(result["level"], "INFO")
         self.assertEqual(result["message"], "User logged in successfully.")
 

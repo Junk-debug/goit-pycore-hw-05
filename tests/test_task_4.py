@@ -20,12 +20,17 @@ from task_4 import (
 class TestParseInput(unittest.TestCase):
 
     def test_splits_command_and_args(self):
-        command, *args = parse_input("add John 1234567890")
+        command, args = parse_input("add John 1234567890")
         self.assertEqual(command, "add")
         self.assertEqual(args, ["John", "1234567890"])
 
+    def test_command_without_args(self):
+        command, args = parse_input("hello")
+        self.assertEqual(command, "hello")
+        self.assertEqual(args, [])
+
     def test_command_is_case_insensitive(self):
-        command, *args = parse_input("HELLO")
+        command, args = parse_input("HELLO")
         self.assertEqual(command, "hello")
 
 
